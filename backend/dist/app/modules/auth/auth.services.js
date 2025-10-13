@@ -1,0 +1,79 @@
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.AuthServices = void 0;
+const bcryptjs_1 = __importDefault(require("bcryptjs"));
+const user_model_js_1 = require("../user/user.model.js");
+const accessToken_js_1 = require("../../utils/accessToken.js");
+const generateOtp_js_1 = require("../../utils/generateOtp.js");
+const login = async (payload, res) => {
+    const { email, password } = payload;
+    const isUserExist = await user_model_js_1.userModel.findOne({ email });
+    if (!isUserExist) {
+        res.status(400).json({
+            status: "error",
+            // message: "user doesn't exist",lkj1`ol`
+            message: "email doesn't match"
+        });
+    }
+    const isPasswordMatch = await bcryptjs_1.default.compare(password, isUserExist?.password);
+    if (!isPasswordMatch) {
+        res.status(400).json({
+            status: "error",
+            // message: "user doesn't exist",lkj1`ol`
+            message: "password doesn't match"
+        });
+    }
+    const tokenPayload = {
+        name: isUserExist?.name,
+        email: isUserExist?.email,
+        avatar: isUserExist?.avatar,
+        isVerified: isUserExist?.isVerified,
+        isPremium: isUserExist?.isPremium
+    };
+    const accessToken = (0, accessToken_js_1.createAccessToken)(tokenPayload);
+    res.cookie("accessToken", accessToken, {
+        httpOnly: true,
+        secure: false
+    });
+    return {
+        accessToken
+    };
+};
+const me = async (req, res) => {
+    const isAccessToken = req.cookies.accessToken;
+    if (!isAccessToken) {
+        res.status(401).json({
+            status: "error",
+            message: "user is not logged in"
+        });
+    }
+    const isVerified = (0, accessToken_js_1.verifyAccessToken)(isAccessToken);
+    return isVerified;
+};
+const sendOtp = async (req, res) => {
+    const user = await user_model_js_1.userModel.findOne({ email: req.body.email });
+    if (!user) {
+        res.status(401).json({
+            status: "error",
+            message: "user doesn't exist"
+        });
+    }
+    // send email to this user
+    const updateUser = await user_model_js_1.userModel.updateOne({ email: user?.email }, { $set: { otp: (0, generateOtp_js_1.generateOTP)() } });
+    const accessToken = (0, accessToken_js_1.createShortAccessToken)({
+        email: user?.email
+    });
+    res.cookie("accessToken", accessToken, {
+        httpOnly: true,
+        secure: false
+    });
+};
+exports.AuthServices = {
+    login,
+    me,
+    sendOtp,
+};
+//# sourceMappingURL=auth.services.js.map
