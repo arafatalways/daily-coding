@@ -7,7 +7,7 @@ exports.createShortAccessToken = exports.verifyAccessToken = exports.createAcces
 const jsonwebtoken_1 = __importDefault(require("jsonwebtoken"));
 const createAccessToken = (payload) => {
     return jsonwebtoken_1.default.sign(payload, "my_secret", {
-        expiresIn: "1h"
+        expiresIn: "5d"
     });
 };
 exports.createAccessToken = createAccessToken;

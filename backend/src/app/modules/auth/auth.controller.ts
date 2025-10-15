@@ -46,6 +46,16 @@ const sendOtp = catchAsync(async (req: Request, res: Response, next: NextFunctio
         status: "success",
         message: "OTP sent successfully",
     })
+})
+
+const verifyOtp = catchAsync(async (req: Request, res: Response, next: NextFunction) => {
+
+    const otpSend = await AuthServices.verifyOtp(req, res)
+
+    res.status(httpStatus.CREATED).json({
+        status: "success",
+        message: "OTP verified successfully",
+    })
 });
 
 
@@ -55,4 +65,5 @@ export const AuthController = {
     me,
     logout,
     sendOtp,
+    verifyOtp,
 } 

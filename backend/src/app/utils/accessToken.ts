@@ -2,7 +2,7 @@ import jwt from "jsonwebtoken"
 
 export const createAccessToken = (payload: any) =>{
     return jwt.sign(payload, "my_secret", {
-            expiresIn:"1h"})
+            expiresIn:"5d"})
 };
 
 export const verifyAccessToken = (token: string) =>{

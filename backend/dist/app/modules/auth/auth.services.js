@@ -54,6 +54,7 @@ const me = async (req, res) => {
     return isVerified;
 };
 const sendOtp = async (req, res) => {
+    console.log(req.body);
     const user = await user_model_js_1.userModel.findOne({ email: req.body.email });
     if (!user) {
         res.status(401).json({
@@ -61,11 +62,53 @@ const sendOtp = async (req, res) => {
             message: "user doesn't exist"
         });
     }
-    // send email to this user
+    // Send Email to this user;
     const updateUser = await user_model_js_1.userModel.updateOne({ email: user?.email }, { $set: { otp: (0, generateOtp_js_1.generateOTP)() } });
     const accessToken = (0, accessToken_js_1.createShortAccessToken)({
-        email: user?.email
+        email: user?.email,
     });
+    res.cookie("accessToken", accessToken, {
+        httpOnly: true,
+        secure: false
+    });
+};
+const verifyOtp = async (req, res) => {
+    const isAccessToken = req.cookies.accessToken;
+    if (!isAccessToken) {
+        res.status(401).json({
+            status: "error",
+            message: "Invalid User"
+        });
+    }
+    const isVerified = (0, accessToken_js_1.verifyAccessToken)(isAccessToken);
+    if (!isVerified) {
+        res.status(401).json({
+            status: "error",
+            message: "Unauthorize user"
+        });
+    }
+    const user = await user_model_js_1.userModel.findOne({ email: isVerified.email });
+    if (!user) {
+        res.status(401).json({
+            status: "error",
+            message: "user doesn't exist",
+        });
+    }
+    if (user?.otp != req.body.otp) {
+        res.status(401).json({
+            status: "error",
+            message: "OTP does not match"
+        });
+    }
+    const tokenPayload = {
+        name: user?.name,
+        email: user?.email,
+        avatar: user?.avatar,
+        isVerified: user?.isVerified,
+        isPremium: user?.isPremium,
+        role: user?.role
+    };
+    const accessToken = (0, accessToken_js_1.createAccessToken)(tokenPayload);
     res.cookie("accessToken", accessToken, {
         httpOnly: true,
         secure: false
@@ -75,5 +118,6 @@ exports.AuthServices = {
     login,
     me,
     sendOtp,
+    verifyOtp,
 };
 //# sourceMappingURL=auth.services.js.map

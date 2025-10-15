@@ -2,7 +2,7 @@ import type { Request, Response } from "express";
 import bcrypt from "bcryptjs";
 import { IAuth } from "./uth.interface.js";
 import { userModel } from "../user/user.model.js";
-import jwt from "jsonwebtoken"
+import jwt, { JwtPayload } from "jsonwebtoken"
 import { createAccessToken, createShortAccessToken, verifyAccessToken } from "../../utils/accessToken.js";
 import { generateOTP } from "../../utils/generateOtp.js";
 import { email } from "zod";
@@ -67,36 +67,104 @@ const me = async (req: Request, res: Response) =>{
     return isVerified    
 };
 
-const sendOtp = async (req: Request, res: Response) =>{
+const sendOtp = async (req: Request, res: Response) => {
+    console.log(req.body);
+    
 
- const user = await userModel.findOne({email: req.body.email});
+    const user = await userModel.findOne({ email: req.body.email });
 
-    if(!user){
+    if (!user) {
         res.status(401).json({
             status: "error",
             message: "user doesn't exist"
-        }) 
+        })
     }
 
-    // send email to this user
+    // Send Email to this user;
+
     const updateUser = await userModel.updateOne(
         { email: user?.email },
-        { $set: { otp: generateOTP() } }
-    );
+        { $set: { otp: generateOTP() } },
+    )
+
 
     const accessToken = createShortAccessToken({
-        email: user?.email
+        email: user?.email,
     })
-  
-    res.cookie("accessToken", accessToken,{
+
+
+    res.cookie("accessToken", accessToken, {
         httpOnly: true,
         secure: false
     })
 };
 
 
+const verifyOtp = async (req: Request, res: Response) => {
+
+    const isAccessToken = req.cookies.accessToken;
+
+    if (!isAccessToken) {
+        res.status(401).json({
+            status: "error",
+            message: "Invalid User"
+        })
+    }
+
+    const isVerified = verifyAccessToken(isAccessToken)
+
+    if (!isVerified) {
+        res.status(401).json({
+            status: "error",
+            message: "Unauthorize user"
+        })
+    }
+
+
+    const user = await userModel.findOne({ email: (isVerified as JwtPayload).email });
+
+    if (!user) {
+        res.status(401).json({
+            status: "error",
+            message: "user doesn't exist",
+        })
+    }
+
+    if (user?.otp != req.body.otp) {
+        res.status(401).json({
+            status: "error",
+            message: "OTP does not match"
+        })
+    }
+
+    const tokenPayload = {
+        name: user?.name,
+        email: user?.email,
+        avatar: user?.avatar,
+        isVerified: user?.isVerified,
+        isPremium: user?.isPremium,
+        role: user?.role
+    }
+
+    const accessToken = createAccessToken(tokenPayload)
+
+
+    res.cookie("accessToken", accessToken, {
+        httpOnly: true,
+        secure: false
+    })
+
+
+
+}
+
+
+
+
+
 export const AuthServices = {
     login,
     me,
     sendOtp,
+    verifyOtp,
 }

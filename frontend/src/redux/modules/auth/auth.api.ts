@@ -2,6 +2,7 @@ import { baseApi } from "@/redux/baseApi";
 
 const userApi = baseApi.injectEndpoints({
     endpoints: (builder) => ({
+        
         login: builder.mutation({
             query: (data) => ({
                 method: "POST",
@@ -23,6 +24,22 @@ const userApi = baseApi.injectEndpoints({
                 url: "/auth/logout",
             }),
         }),
+
+        sendOtp: builder.mutation({
+            query: (data) => ({
+                method: "POST",
+                url: "/auth/send-otp",
+                data
+            }),
+        }),
+
+           verifyOtp: builder.mutation({
+            query: (data) => ({
+                method: "POST",
+                url: "/auth/verify-otp",
+                data: data
+            }),
+        }),
     }),
 })
 
@@ -31,5 +48,7 @@ export const {
     useLoginMutation,
     useMeQuery,
     useLogoutQuery,
+    useSendOtpMutation,
+    useVerifyOtpMutation,
 } = userApi;
 

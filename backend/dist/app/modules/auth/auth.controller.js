@@ -37,10 +37,18 @@ const sendOtp = (0, catchAsync_js_1.default)(async (req, res, next) => {
         message: "OTP sent successfully",
     });
 });
+const verifyOtp = (0, catchAsync_js_1.default)(async (req, res, next) => {
+    const otpSend = await auth_services_js_1.AuthServices.verifyOtp(req, res);
+    res.status(http_status_codes_1.default.CREATED).json({
+        status: "success",
+        message: "OTP verified successfully",
+    });
+});
 exports.AuthController = {
     login,
     me,
     logout,
     sendOtp,
+    verifyOtp,
 };
 //# sourceMappingURL=auth.controller.js.map
