@@ -8,22 +8,23 @@ const bcryptjs_1 = __importDefault(require("bcryptjs"));
 const user_model_js_1 = require("../user/user.model.js");
 const accessToken_js_1 = require("../../utils/accessToken.js");
 const generateOtp_js_1 = require("../../utils/generateOtp.js");
+const password_js_1 = require("../../utils/password.js");
 const login = async (payload, res) => {
     const { email, password } = payload;
     const isUserExist = await user_model_js_1.userModel.findOne({ email });
     if (!isUserExist) {
         res.status(400).json({
             status: "error",
-            // message: "user doesn't exist",lkj1`ol`
-            message: "email doesn't match"
+            // message: "user doesn't exist",
+            message: "email doesn't match",
         });
     }
     const isPasswordMatch = await bcryptjs_1.default.compare(password, isUserExist?.password);
     if (!isPasswordMatch) {
         res.status(400).json({
             status: "error",
-            // message: "user doesn't exist",lkj1`ol`
-            message: "password doesn't match"
+            // message: "user doesn't exist",
+            message: "password doesn't match",
         });
     }
     const tokenPayload = {
@@ -31,15 +32,15 @@ const login = async (payload, res) => {
         email: isUserExist?.email,
         avatar: isUserExist?.avatar,
         isVerified: isUserExist?.isVerified,
-        isPremium: isUserExist?.isPremium
+        isPremium: isUserExist?.isPremium,
     };
     const accessToken = (0, accessToken_js_1.createAccessToken)(tokenPayload);
     res.cookie("accessToken", accessToken, {
         httpOnly: true,
-        secure: false
+        secure: false,
     });
     return {
-        accessToken
+        accessToken,
     };
 };
 const me = async (req, res) => {
@@ -47,7 +48,7 @@ const me = async (req, res) => {
     if (!isAccessToken) {
         res.status(401).json({
             status: "error",
-            message: "user is not logged in"
+            message: "user is not logged in",
         });
     }
     const isVerified = (0, accessToken_js_1.verifyAccessToken)(isAccessToken);
@@ -59,7 +60,7 @@ const sendOtp = async (req, res) => {
     if (!user) {
         res.status(401).json({
             status: "error",
-            message: "user doesn't exist"
+            message: "user doesn't exist",
         });
     }
     // Send Email to this user;
@@ -69,7 +70,7 @@ const sendOtp = async (req, res) => {
     });
     res.cookie("accessToken", accessToken, {
         httpOnly: true,
-        secure: false
+        secure: false,
     });
 };
 const verifyOtp = async (req, res) => {
@@ -77,17 +78,19 @@ const verifyOtp = async (req, res) => {
     if (!isAccessToken) {
         res.status(401).json({
             status: "error",
-            message: "Invalid User"
+            message: "Invalid User",
         });
     }
     const isVerified = (0, accessToken_js_1.verifyAccessToken)(isAccessToken);
     if (!isVerified) {
         res.status(401).json({
             status: "error",
-            message: "Unauthorize user"
+            message: "Unauthorize user",
         });
     }
-    const user = await user_model_js_1.userModel.findOne({ email: isVerified.email });
+    const user = await user_model_js_1.userModel.findOne({
+        email: isVerified.email,
+    });
     if (!user) {
         res.status(401).json({
             status: "error",
@@ -97,7 +100,7 @@ const verifyOtp = async (req, res) => {
     if (user?.otp != req.body.otp) {
         res.status(401).json({
             status: "error",
-            message: "OTP does not match"
+            message: "OTP does not match",
         });
     }
     const tokenPayload = {
@@ -106,18 +109,49 @@ const verifyOtp = async (req, res) => {
         avatar: user?.avatar,
         isVerified: user?.isVerified,
         isPremium: user?.isPremium,
-        role: user?.role
+        role: user?.role,
     };
     const accessToken = (0, accessToken_js_1.createAccessToken)(tokenPayload);
     res.cookie("accessToken", accessToken, {
         httpOnly: true,
-        secure: false
+        secure: false,
     });
+};
+const updatePassword = async (req, res) => {
+    const isAccessToken = req.cookies.accessToken;
+    if (!isAccessToken) {
+        res.status(401).json({
+            status: "error",
+            message: "Invalid User",
+        });
+    }
+    const isVerified = (0, accessToken_js_1.verifyAccessToken)(isAccessToken);
+    if (!isVerified) {
+        res.status(401).json({
+            status: "error",
+            message: "Unauthorize user",
+        });
+    }
+    const user = await user_model_js_1.userModel.findOne({
+        email: isVerified.email,
+    });
+    if (!user) {
+        res.status(401).json({
+            status: "error",
+            message: "user doesn't exist",
+        });
+    }
+    await user_model_js_1.userModel.findByIdAndUpdate(user?._id, {
+        password: await (0, password_js_1.encryptPassword)(req.body.password),
+        otp: null,
+    });
+    res.clearCookie("accessToken");
 };
 exports.AuthServices = {
     login,
     me,
     sendOtp,
     verifyOtp,
+    updatePassword,
 };
 //# sourceMappingURL=auth.services.js.map

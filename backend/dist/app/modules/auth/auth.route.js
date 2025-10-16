@@ -9,5 +9,6 @@ router.get("/me", auth_controller_1.AuthController.me);
 router.get("/logout", auth_controller_1.AuthController.logout);
 router.post("/send-otp", auth_controller_1.AuthController.sendOtp);
 router.post("/verify-otp", auth_controller_1.AuthController.verifyOtp);
+router.post("/update-password", auth_controller_1.AuthController.updatePassword);
 exports.AuthRoute = router;
 //# sourceMappingURL=auth.route.js.map

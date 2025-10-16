@@ -12,7 +12,7 @@ const login = (0, catchAsync_js_1.default)(async (req, res, next) => {
     res.status(http_status_codes_1.default.CREATED).json({
         status: "success",
         message: "user logged in successfully",
-        data
+        data,
     });
 });
 const me = (0, catchAsync_js_1.default)(async (req, res, next) => {
@@ -20,7 +20,7 @@ const me = (0, catchAsync_js_1.default)(async (req, res, next) => {
     res.status(http_status_codes_1.default.CREATED).json({
         status: "success",
         message: "user is logged in",
-        data
+        data,
     });
 });
 const logout = (0, catchAsync_js_1.default)(async (req, res, next) => {
@@ -44,11 +44,19 @@ const verifyOtp = (0, catchAsync_js_1.default)(async (req, res, next) => {
         message: "OTP verified successfully",
     });
 });
+const updatePassword = (0, catchAsync_js_1.default)(async (req, res, next) => {
+    const otpSend = await auth_services_js_1.AuthServices.updatePassword(req, res);
+    res.status(http_status_codes_1.default.CREATED).json({
+        status: "success",
+        message: "Password updated successfully",
+    });
+});
 exports.AuthController = {
     login,
     me,
     logout,
     sendOtp,
     verifyOtp,
+    updatePassword,
 };
 //# sourceMappingURL=auth.controller.js.map
