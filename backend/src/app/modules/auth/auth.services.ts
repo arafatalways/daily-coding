@@ -11,6 +11,9 @@ import {
 import { generateOTP } from "../../utils/generateOtp.js";
 import { email } from "zod";
 import { encryptPassword } from "../../utils/password.js";
+import nodemailer from "nodemailer";
+import { envVars } from "../../config/env.js";
+import { sendOtpMail } from "../../utils/nodemailer.js";
 
 const login = async (payload: IAuth, res: Response) => {
   const { email, password } = payload;
@@ -76,6 +79,7 @@ const sendOtp = async (req: Request, res: Response) => {
   console.log(req.body);
 
   const user = await userModel.findOne({ email: req.body.email });
+  const otp = generateOTP();
 
   if (!user) {
     res.status(401).json({
@@ -88,12 +92,14 @@ const sendOtp = async (req: Request, res: Response) => {
 
   const updateUser = await userModel.updateOne(
     { email: user?.email },
-    { $set: { otp: generateOTP() } }
+    { $set: { otp } }
   );
 
   const accessToken = createShortAccessToken({
     email: user?.email,
   });
+
+  sendOtpMail();
 
   res.cookie("accessToken", accessToken, {
     httpOnly: true,

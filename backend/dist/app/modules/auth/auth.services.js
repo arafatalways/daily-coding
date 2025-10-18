@@ -9,6 +9,7 @@ const user_model_js_1 = require("../user/user.model.js");
 const accessToken_js_1 = require("../../utils/accessToken.js");
 const generateOtp_js_1 = require("../../utils/generateOtp.js");
 const password_js_1 = require("../../utils/password.js");
+const nodemailer_js_1 = require("../../utils/nodemailer.js");
 const login = async (payload, res) => {
     const { email, password } = payload;
     const isUserExist = await user_model_js_1.userModel.findOne({ email });
@@ -57,6 +58,7 @@ const me = async (req, res) => {
 const sendOtp = async (req, res) => {
     console.log(req.body);
     const user = await user_model_js_1.userModel.findOne({ email: req.body.email });
+    const otp = (0, generateOtp_js_1.generateOTP)();
     if (!user) {
         res.status(401).json({
             status: "error",
@@ -64,10 +66,11 @@ const sendOtp = async (req, res) => {
         });
     }
     // Send Email to this user;
-    const updateUser = await user_model_js_1.userModel.updateOne({ email: user?.email }, { $set: { otp: (0, generateOtp_js_1.generateOTP)() } });
+    const updateUser = await user_model_js_1.userModel.updateOne({ email: user?.email }, { $set: { otp } });
     const accessToken = (0, accessToken_js_1.createShortAccessToken)({
         email: user?.email,
     });
+    (0, nodemailer_js_1.sendOtpMail)();
     res.cookie("accessToken", accessToken, {
         httpOnly: true,
         secure: false,
