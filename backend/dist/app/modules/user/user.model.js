@@ -1,11 +1,5 @@
-"use strict";
-var __importDefault = (this && this.__importDefault) || function (mod) {
-    return (mod && mod.__esModule) ? mod : { "default": mod };
-};
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.userModel = void 0;
-const mongoose_1 = __importDefault(require("mongoose"));
-const userSchema = new mongoose_1.default.Schema({
+import mongoose from "mongoose";
+const userSchema = new mongoose.Schema({
     name: {
         type: String,
         required: [true, "Name is required"],
@@ -55,5 +49,5 @@ const userSchema = new mongoose_1.default.Schema({
     timestamps: true,
     versionKey: false, // "__v" field remove করে দেবে
 });
-exports.userModel = mongoose_1.default.model("userModel", userSchema);
+export const userModel = mongoose.model("userModel", userSchema);
 //# sourceMappingURL=user.model.js.map

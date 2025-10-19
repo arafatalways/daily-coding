@@ -1,30 +1,24 @@
-"use strict";
-var __importDefault = (this && this.__importDefault) || function (mod) {
-    return (mod && mod.__esModule) ? mod : { "default": mod };
-};
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.userController = void 0;
-const http_status_codes_1 = __importDefault(require("http-status-codes"));
-const user_model_1 = require("./user.model");
-const user_services_1 = require("./user.services");
-const catchAsync_1 = __importDefault(require("../../utils/catchAsync"));
-const getUser = (0, catchAsync_1.default)(async (req, res, next) => {
-    const user = await user_model_1.userModel.find({});
-    res.status(http_status_codes_1.default.OK).json({
+import httpstatus from "http-status-codes";
+import { userModel } from "./user.model.js";
+import catchAsync from "../../utils/catchAsync.js";
+import { userServices } from "./user.services.js";
+const getUser = catchAsync(async (req, res, next) => {
+    const user = await userModel.find({});
+    res.status(httpstatus.OK).json({
         status: "Success",
         message: "all user retrieved successfully",
-        data: user
+        data: user,
     });
 });
-const createUser = (0, catchAsync_1.default)(async (req, res, next) => {
-    const user = await user_services_1.userServices.createUser(req, res);
-    res.status(http_status_codes_1.default.CREATED).json({
+const createUser = catchAsync(async (req, res, next) => {
+    const user = await userServices.createUser(req, res);
+    res.status(httpstatus.CREATED).json({
         status: "success",
         message: "user create successfully",
         user: user,
     });
 });
-exports.userController = {
+export const userController = {
     getUser,
     createUser,
 };

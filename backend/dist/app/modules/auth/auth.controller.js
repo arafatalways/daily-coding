@@ -1,57 +1,51 @@
-"use strict";
-var __importDefault = (this && this.__importDefault) || function (mod) {
-    return (mod && mod.__esModule) ? mod : { "default": mod };
-};
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.AuthController = void 0;
-const catchAsync_js_1 = __importDefault(require("../../utils/catchAsync.js"));
-const http_status_codes_1 = __importDefault(require("http-status-codes"));
-const auth_services_js_1 = require("./auth.services.js");
-const login = (0, catchAsync_js_1.default)(async (req, res, next) => {
-    const data = await auth_services_js_1.AuthServices.login(req.body, res);
-    res.status(http_status_codes_1.default.CREATED).json({
+import catchAsync from "../../utils/catchAsync.js";
+import httpStatus from "http-status-codes";
+import { AuthServices } from "./auth.services.js";
+const login = catchAsync(async (req, res, next) => {
+    const data = await AuthServices.login(req.body, res);
+    res.status(httpStatus.CREATED).json({
         status: "success",
         message: "user logged in successfully",
         data,
     });
 });
-const me = (0, catchAsync_js_1.default)(async (req, res, next) => {
-    const data = await auth_services_js_1.AuthServices.me(req, res);
-    res.status(http_status_codes_1.default.CREATED).json({
+const me = catchAsync(async (req, res, next) => {
+    const data = await AuthServices.me(req, res);
+    res.status(httpStatus.CREATED).json({
         status: "success",
         message: "user is logged in",
         data,
     });
 });
-const logout = (0, catchAsync_js_1.default)(async (req, res, next) => {
+const logout = catchAsync(async (req, res, next) => {
     res.clearCookie("accessToken");
-    res.status(http_status_codes_1.default.CREATED).json({
+    res.status(httpStatus.CREATED).json({
         status: "success",
         message: "user logged out successfully",
     });
 });
-const sendOtp = (0, catchAsync_js_1.default)(async (req, res, next) => {
-    const otpSend = await auth_services_js_1.AuthServices.sendOtp(req, res);
-    res.status(http_status_codes_1.default.CREATED).json({
+const sendOtp = catchAsync(async (req, res, next) => {
+    const otpSend = await AuthServices.sendOtp(req, res);
+    res.status(httpStatus.CREATED).json({
         status: "success",
         message: "OTP sent successfully",
     });
 });
-const verifyOtp = (0, catchAsync_js_1.default)(async (req, res, next) => {
-    const otpSend = await auth_services_js_1.AuthServices.verifyOtp(req, res);
-    res.status(http_status_codes_1.default.CREATED).json({
+const verifyOtp = catchAsync(async (req, res, next) => {
+    const otpSend = await AuthServices.verifyOtp(req, res);
+    res.status(httpStatus.CREATED).json({
         status: "success",
         message: "OTP verified successfully",
     });
 });
-const updatePassword = (0, catchAsync_js_1.default)(async (req, res, next) => {
-    const otpSend = await auth_services_js_1.AuthServices.updatePassword(req, res);
-    res.status(http_status_codes_1.default.CREATED).json({
+const updatePassword = catchAsync(async (req, res, next) => {
+    const otpSend = await AuthServices.updatePassword(req, res);
+    res.status(httpStatus.CREATED).json({
         status: "success",
         message: "Password updated successfully",
     });
 });
-exports.AuthController = {
+export const AuthController = {
     login,
     me,
     logout,

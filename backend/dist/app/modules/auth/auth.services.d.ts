@@ -1,11 +1,11 @@
 import type { Request, Response } from "express";
-import { IAuth } from "./uth.interface.js";
-import jwt from "jsonwebtoken";
+import { IAuth } from "./auth.interface.js";
+import { JwtPayload } from "jsonwebtoken";
 export declare const AuthServices: {
     login: (payload: IAuth, res: Response) => Promise<{
         accessToken: string;
     }>;
-    me: (req: Request, res: Response) => Promise<string | jwt.JwtPayload>;
+    me: (req: Request, res: Response) => Promise<string | JwtPayload>;
     sendOtp: (req: Request, res: Response) => Promise<void>;
     verifyOtp: (req: Request, res: Response) => Promise<void>;
     updatePassword: (req: Request, res: Response) => Promise<void>;

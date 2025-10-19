@@ -1,1 +1,1 @@
-{"version":3,"file":"generateOtp.js","sourceRoot":"","sources":["../../../src/app/utils/generateOtp.ts"],"names":[],"mappings":";;AAEA,kCAGC;AAHD,SAAgB,WAAW;IACxB,OAAO,IAAI,CAAC,KAAK,CAAC,MAAM,GAAG,IAAI,CAAC,MAAM,EAAE,GAAG,MAAM,CAAC,CAAC;AAEtD,CAAC"}
+{"version":3,"file":"generateOtp.js","sourceRoot":"","sources":["../../../src/app/utils/generateOtp.ts"],"names":[],"mappings":"AAEA,MAAM,UAAU,WAAW;IACxB,OAAO,IAAI,CAAC,KAAK,CAAC,MAAM,GAAG,IAAI,CAAC,MAAM,EAAE,GAAG,MAAM,CAAC,CAAC;AAEtD,CAAC"}

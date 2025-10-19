@@ -1,18 +1,12 @@
-"use strict";
-var __importDefault = (this && this.__importDefault) || function (mod) {
-    return (mod && mod.__esModule) ? mod : { "default": mod };
-};
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.AuthServices = void 0;
-const bcryptjs_1 = __importDefault(require("bcryptjs"));
-const user_model_js_1 = require("../user/user.model.js");
-const accessToken_js_1 = require("../../utils/accessToken.js");
-const generateOtp_js_1 = require("../../utils/generateOtp.js");
-const password_js_1 = require("../../utils/password.js");
-const nodemailer_js_1 = require("../../utils/nodemailer.js");
+import bcrypt from "bcryptjs";
+import { userModel } from "../user/user.model.js";
+import { createAccessToken, createShortAccessToken, verifyAccessToken, } from "../../utils/accessToken.js";
+import { generateOTP } from "../../utils/generateOtp.js";
+import { encryptPassword } from "../../utils/password.js";
+import { sendOtpMail } from "../../utils/sendOtpMail.js";
 const login = async (payload, res) => {
     const { email, password } = payload;
-    const isUserExist = await user_model_js_1.userModel.findOne({ email });
+    const isUserExist = await userModel.findOne({ email });
     if (!isUserExist) {
         res.status(400).json({
             status: "error",
@@ -20,7 +14,7 @@ const login = async (payload, res) => {
             message: "email doesn't match",
         });
     }
-    const isPasswordMatch = await bcryptjs_1.default.compare(password, isUserExist?.password);
+    const isPasswordMatch = await bcrypt.compare(password, isUserExist?.password);
     if (!isPasswordMatch) {
         res.status(400).json({
             status: "error",
@@ -35,7 +29,7 @@ const login = async (payload, res) => {
         isVerified: isUserExist?.isVerified,
         isPremium: isUserExist?.isPremium,
     };
-    const accessToken = (0, accessToken_js_1.createAccessToken)(tokenPayload);
+    const accessToken = createAccessToken(tokenPayload);
     res.cookie("accessToken", accessToken, {
         httpOnly: true,
         secure: false,
@@ -52,13 +46,13 @@ const me = async (req, res) => {
             message: "user is not logged in",
         });
     }
-    const isVerified = (0, accessToken_js_1.verifyAccessToken)(isAccessToken);
+    const isVerified = verifyAccessToken(isAccessToken);
     return isVerified;
 };
 const sendOtp = async (req, res) => {
     console.log(req.body);
-    const user = await user_model_js_1.userModel.findOne({ email: req.body.email });
-    const otp = (0, generateOtp_js_1.generateOTP)();
+    const user = await userModel.findOne({ email: req.body.email });
+    const otp = generateOTP();
     if (!user) {
         res.status(401).json({
             status: "error",
@@ -66,11 +60,27 @@ const sendOtp = async (req, res) => {
         });
     }
     // Send Email to this user;
-    const updateUser = await user_model_js_1.userModel.updateOne({ email: user?.email }, { $set: { otp } });
-    const accessToken = (0, accessToken_js_1.createShortAccessToken)({
+    const updateUser = await userModel.updateOne({ email: user?.email }, { $set: { otp } });
+    const accessToken = createShortAccessToken({
         email: user?.email,
     });
-    (0, nodemailer_js_1.sendOtpMail)();
+    try {
+        const emailInfo = {
+            fileName: "otpMail.ejs",
+            from: "mdfahad19537@gmail.com",
+            to: user?.email,
+            subject: "Reset Password OTP",
+        };
+        const templateData = {
+            appName: "Advance Blog",
+            name: user?.name,
+            otp: otp,
+        };
+        await sendOtpMail(emailInfo, templateData);
+    }
+    catch (error) {
+        console.log(error);
+    }
     res.cookie("accessToken", accessToken, {
         httpOnly: true,
         secure: false,
@@ -84,14 +94,14 @@ const verifyOtp = async (req, res) => {
             message: "Invalid User",
         });
     }
-    const isVerified = (0, accessToken_js_1.verifyAccessToken)(isAccessToken);
+    const isVerified = verifyAccessToken(isAccessToken);
     if (!isVerified) {
         res.status(401).json({
             status: "error",
             message: "Unauthorize user",
         });
     }
-    const user = await user_model_js_1.userModel.findOne({
+    const user = await userModel.findOne({
         email: isVerified.email,
     });
     if (!user) {
@@ -114,7 +124,7 @@ const verifyOtp = async (req, res) => {
         isPremium: user?.isPremium,
         role: user?.role,
     };
-    const accessToken = (0, accessToken_js_1.createAccessToken)(tokenPayload);
+    const accessToken = createAccessToken(tokenPayload);
     res.cookie("accessToken", accessToken, {
         httpOnly: true,
         secure: false,
@@ -128,14 +138,14 @@ const updatePassword = async (req, res) => {
             message: "Invalid User",
         });
     }
-    const isVerified = (0, accessToken_js_1.verifyAccessToken)(isAccessToken);
+    const isVerified = verifyAccessToken(isAccessToken);
     if (!isVerified) {
         res.status(401).json({
             status: "error",
             message: "Unauthorize user",
         });
     }
-    const user = await user_model_js_1.userModel.findOne({
+    const user = await userModel.findOne({
         email: isVerified.email,
     });
     if (!user) {
@@ -144,13 +154,13 @@ const updatePassword = async (req, res) => {
             message: "user doesn't exist",
         });
     }
-    await user_model_js_1.userModel.findByIdAndUpdate(user?._id, {
-        password: await (0, password_js_1.encryptPassword)(req.body.password),
+    await userModel.findByIdAndUpdate(user?._id, {
+        password: await encryptPassword(req.body.password),
         otp: null,
     });
     res.clearCookie("accessToken");
 };
-exports.AuthServices = {
+export const AuthServices = {
     login,
     me,
     sendOtp,

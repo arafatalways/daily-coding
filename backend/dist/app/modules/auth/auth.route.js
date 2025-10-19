@@ -1,14 +1,11 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.AuthRoute = void 0;
-const express_1 = require("express");
-const auth_controller_1 = require("./auth.controller");
-const router = (0, express_1.Router)();
-router.post("/login", auth_controller_1.AuthController.login);
-router.get("/me", auth_controller_1.AuthController.me);
-router.get("/logout", auth_controller_1.AuthController.logout);
-router.post("/send-otp", auth_controller_1.AuthController.sendOtp);
-router.post("/verify-otp", auth_controller_1.AuthController.verifyOtp);
-router.post("/update-password", auth_controller_1.AuthController.updatePassword);
-exports.AuthRoute = router;
+import { Router } from "express";
+import { AuthController } from "./auth.controller.js";
+const router = Router();
+router.post("/login", AuthController.login);
+router.get("/me", AuthController.me);
+router.get("/logout", AuthController.logout);
+router.post("/send-otp", AuthController.sendOtp);
+router.post("/verify-otp", AuthController.verifyOtp);
+router.post("/update-password", AuthController.updatePassword);
+export const AuthRoute = router;
 //# sourceMappingURL=auth.route.js.map

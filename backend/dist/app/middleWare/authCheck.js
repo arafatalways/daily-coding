@@ -1,11 +1,5 @@
-"use strict";
-var __importDefault = (this && this.__importDefault) || function (mod) {
-    return (mod && mod.__esModule) ? mod : { "default": mod };
-};
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.authCheck = void 0;
-const jsonwebtoken_1 = __importDefault(require("jsonwebtoken"));
-const authCheck = (req, res, next) => {
+import jwt from "jsonwebtoken";
+export const authCheck = (req, res, next) => {
     const accessToken = req.cookies.accessToken;
     if (!accessToken) {
         res.status(400).json({
@@ -13,9 +7,8 @@ const authCheck = (req, res, next) => {
             message: "Token not found"
         });
     }
-    const checkToken = jsonwebtoken_1.default.verify(accessToken, "secret");
+    const checkToken = jwt.verify(accessToken, "secret");
     console.log(checkToken);
     next();
 };
-exports.authCheck = authCheck;
 //# sourceMappingURL=authCheck.js.map

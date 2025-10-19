@@ -1,16 +1,10 @@
-"use strict";
-var __importDefault = (this && this.__importDefault) || function (mod) {
-    return (mod && mod.__esModule) ? mod : { "default": mod };
-};
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.globalErrorHandler = void 0;
-const http_status_codes_1 = __importDefault(require("http-status-codes"));
-const globalErrorHandler = (err, req, res, next) => {
+import httpStatus from "http-status-codes";
+export const globalErrorHandler = (err, req, res, next) => {
     // যদি headers আগেই পাঠানো হয়ে যায়, তাহলে আবার response দিও না
     if (res.headersSent) {
         return next(err);
     }
-    const statusCode = err.statusCode || http_status_codes_1.default.INTERNAL_SERVER_ERROR;
+    const statusCode = err.statusCode || httpStatus.INTERNAL_SERVER_ERROR;
     const responseError = {
         status: "error",
         message: "",
@@ -37,5 +31,4 @@ const globalErrorHandler = (err, req, res, next) => {
     }
     res.status(statusCode).json(responseError);
 };
-exports.globalErrorHandler = globalErrorHandler;
 //# sourceMappingURL=globalErrorHandler.js.map

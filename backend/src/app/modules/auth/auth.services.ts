@@ -1,19 +1,17 @@
 import type { Request, Response } from "express";
 import bcrypt from "bcryptjs";
-import { IAuth } from "./uth.interface.js";
+import { IAuth } from "./auth.interface.js";
 import { userModel } from "../user/user.model.js";
-import jwt, { JwtPayload } from "jsonwebtoken";
+import { JwtPayload } from "jsonwebtoken";
 import {
   createAccessToken,
   createShortAccessToken,
   verifyAccessToken,
 } from "../../utils/accessToken.js";
 import { generateOTP } from "../../utils/generateOtp.js";
-import { email } from "zod";
 import { encryptPassword } from "../../utils/password.js";
-import nodemailer from "nodemailer";
-import { envVars } from "../../config/env.js";
-import { sendOtpMail } from "../../utils/nodemailer.js";
+import { sendOtpMail } from "../../utils/sendOtpMail.js";
+import { name } from "ejs";
 
 const login = async (payload: IAuth, res: Response) => {
   const { email, password } = payload;
@@ -89,7 +87,6 @@ const sendOtp = async (req: Request, res: Response) => {
   }
 
   // Send Email to this user;
-
   const updateUser = await userModel.updateOne(
     { email: user?.email },
     { $set: { otp } }
@@ -99,7 +96,23 @@ const sendOtp = async (req: Request, res: Response) => {
     email: user?.email,
   });
 
-  sendOtpMail();
+  try {
+    const emailInfo = {
+      fileName: "otpMail.ejs",
+      from: "mdfahad19537@gmail.com",
+      to: user?.email,
+      subject: "Reset Password OTP",
+    };
+    const templateData = {
+      appName: "Advance Blog",
+      name: user?.name,
+      otp: otp,
+    };
+
+    await sendOtpMail(emailInfo, templateData);
+  } catch (error) {
+    console.log(error);
+  }
 
   res.cookie("accessToken", accessToken, {
     httpOnly: true,

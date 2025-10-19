@@ -1,5 +1,3 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 const catchAsync = (Fn) => async (req, res, next) => {
     try {
         await Fn(req, res, next);
@@ -11,5 +9,5 @@ const catchAsync = (Fn) => async (req, res, next) => {
 //     status: "error",
 //     message: err?.message
 //   }) 
-exports.default = catchAsync;
+export default catchAsync;
 //# sourceMappingURL=catchAsync.js.map

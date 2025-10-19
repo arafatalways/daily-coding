@@ -1,22 +1,19 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-const express_1 = require("express");
-const user_route_1 = require("../modules/user/user.route");
-const auth_route_1 = require("../modules/auth/auth.route");
-const router = (0, express_1.Router)();
-;
+import { Router } from "express";
+import { userRouter } from "../modules/user/user.route.js";
+import { AuthRoute } from "../modules/auth/auth.route.js";
+const router = Router();
 const routeList = [
     {
         path: "/users",
-        route: user_route_1.userRouter
+        route: userRouter,
     },
     {
         path: "/auth",
-        route: auth_route_1.AuthRoute
-    }
+        route: AuthRoute,
+    },
 ];
-routeList.forEach(route => {
+routeList.forEach((route) => {
     router.use(route.path, route.route);
 });
-exports.default = router;
+export default router;
 //# sourceMappingURL=index.js.map
