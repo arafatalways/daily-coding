@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { userRouter } from "../modules/user/user.route.js";
 import { AuthRoute } from "../modules/auth/auth.route.js";
+import { paymentRouter } from "../modules/payment/paymen.route.js";
 
 const router = Router();
 
@@ -17,6 +18,10 @@ const routeList: IRoute[] = [
   {
     path: "/auth",
     route: AuthRoute,
+  },
+  {
+    path: "/payment",
+    route: paymentRouter,
   },
 ];
 

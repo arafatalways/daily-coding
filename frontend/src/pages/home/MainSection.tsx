@@ -60,9 +60,31 @@ const categories = [
 const MainSection = () => {
   return (
     <div className="max-w-7xl mx-auto px-6 py-10 lg:py-16 flex flex-col lg:flex-row gap-12">
+      {/* ---------- Sidebar Section ---------- */}
+      <aside className="lg:w-[280px] sticky top-8 space-y-4">
+        <h3 className="text-2xl font-bold tracking-tight">Categories</h3>
+
+        <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-1 gap-3">
+          {categories.map((category) => (
+            <div
+              key={category.name}
+              className="flex items-center justify-between gap-2 bg-muted p-3 rounded-lg dark:bg-muted/20 hover:bg-muted/40 transition"
+            >
+              <div className="flex items-center gap-3">
+                <category.icon className="h-5 w-5 text-primary" />
+                <span className="font-medium">{category.name}</span>
+              </div>
+              <Badge className="px-2 rounded-full bg-primary/10 text-primary">
+                {category.totalPosts}
+              </Badge>
+            </div>
+          ))}
+        </div>
+      </aside>
+
       {/* ---------- Blog Section ---------- */}
       <div className="flex-1">
-        <h2 className="text-3xl font-bold mb-6">Our Blogs</h2>
+        <h2 className="text-3xl text-center font-bold mb-6">Our Blogs</h2>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {blogs.map((blog) => (
@@ -106,28 +128,6 @@ const MainSection = () => {
           ))}
         </div>
       </div>
-
-      {/* ---------- Sidebar Section ---------- */}
-      <aside className="lg:w-[280px] sticky top-8 space-y-4">
-        <h3 className="text-2xl font-bold tracking-tight">Categories</h3>
-
-        <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-1 gap-3">
-          {categories.map((category) => (
-            <div
-              key={category.name}
-              className="flex items-center justify-between gap-2 bg-muted p-3 rounded-lg dark:bg-muted/20 hover:bg-muted/40 transition"
-            >
-              <div className="flex items-center gap-3">
-                <category.icon className="h-5 w-5 text-primary" />
-                <span className="font-medium">{category.name}</span>
-              </div>
-              <Badge className="px-2 rounded-full bg-primary/10 text-primary">
-                {category.totalPosts}
-              </Badge>
-            </div>
-          ))}
-        </div>
-      </aside>
     </div>
   );
 };
