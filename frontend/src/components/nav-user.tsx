@@ -1,14 +1,6 @@
-import {
-  BadgeCheck,
-  ChevronsUpDown,
-  LogOut,
-} from "lucide-react"
+import { BadgeCheck, ChevronsUpDown } from "lucide-react";
 
-import {
-  Avatar,
-  AvatarFallback,
-  AvatarImage,
-} from "@/components/ui/avatar"
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -17,25 +9,39 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
+} from "@/components/ui/dropdown-menu";
 import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
   useSidebar,
-} from "@/components/ui/sidebar"
-import { Link } from "react-router"
+} from "@/components/ui/sidebar";
+import { Button } from "@/components/ui/button";
+import { useLogoutMutation } from "@/redux/modules/auth/auth.api";
+import { toast } from "sonner";
+import { useNavigate } from "react-router";
 
 export function NavUser({
   user,
 }: {
   user: {
-    name: string
-    email: string
-    avatar: string
-  }
+    name: string;
+    email: string;
+    avatar: string;
+  };
 }) {
-  const { isMobile } = useSidebar()
+  const { isMobile } = useSidebar();
+  const navigate = useNavigate();
+  const [logout] = useLogoutMutation();
+  const handleLogout = async () => {
+    try {
+      await logout(undefined);
+      toast.success("logged out successfully");
+      navigate("/");
+    } catch (error) {
+      console.log(error);
+    }
+  };
 
   return (
     <SidebarMenu>
@@ -75,25 +81,23 @@ export function NavUser({
                 </div>
               </div>
             </DropdownMenuLabel>
-            
+
             <DropdownMenuGroup>
-               <DropdownMenuSeparator />
+              <DropdownMenuSeparator />
               <DropdownMenuItem>
                 <BadgeCheck />
                 Account
               </DropdownMenuItem>
-            
             </DropdownMenuGroup>
-           
+
             <DropdownMenuItem asChild>
-              <Link to="/log-out">
-              <LogOut />
-              Log out
-              </Link>
+              <Button onClick={handleLogout} variant="link">
+                Log out
+              </Button>
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </SidebarMenuItem>
     </SidebarMenu>
-  )
+  );
 }

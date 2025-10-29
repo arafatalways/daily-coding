@@ -1,0 +1,53 @@
+import catchAsync from "../../utils/catchAsync.js";
+import httpstatus from "http-status-codes";
+import { CategoryServices } from "./category.services.js";
+import { CategoryModel } from "./category.model.js";
+const create = catchAsync(async (req, res, next) => {
+    const data = await CategoryServices.create(req);
+    res.status(httpstatus.CREATED).json({
+        status: "success",
+        message: "Category added in successfully",
+        data,
+    });
+});
+const update = catchAsync(async (req, res, next) => {
+    const data = await CategoryServices.update(req, req.params.id);
+    res.status(httpstatus.CREATED).json({
+        status: "success",
+        message: "Category updated successfully",
+        data,
+    });
+});
+const deleteCat = catchAsync(async (req, res, next) => {
+    const data = await CategoryModel.findByIdAndDelete(req.params.id);
+    res.status(httpstatus.CREATED).json({
+        status: "success",
+        message: "Category deleted successfully",
+        data,
+    });
+});
+const allCategory = catchAsync(async (req, res, next) => {
+    const data = await CategoryModel.find({});
+    res.status(httpstatus.CREATED).json({
+        status: "success",
+        message: "user logged in successfully",
+        data,
+    });
+});
+const viewCategory = catchAsync(async (req, res, next) => {
+    const id = req.params.id;
+    const data = await CategoryModel.findById(id);
+    res.status(httpstatus.CREATED).json({
+        status: "success",
+        message: "Data retrieved successfully",
+        data,
+    });
+});
+export const CategoryController = {
+    create,
+    allCategory,
+    viewCategory,
+    update,
+    deleteCat,
+};
+//# sourceMappingURL=category.controller.js.map

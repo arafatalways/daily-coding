@@ -1,4 +1,4 @@
-import { NextFunction, Request, Response, Router } from "express";
+import { NextFunction, Request, Response } from "express";
 import httpstatus from "http-status-codes";
 import { userModel } from "./user.model.js";
 import catchAsync from "../../utils/catchAsync.js";
