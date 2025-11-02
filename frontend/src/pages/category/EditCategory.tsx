@@ -28,7 +28,6 @@ const formSchema = z.object({
 function EditCategory() {
   const params = useParams();
   const { data } = useViewCategoriesQuery(params.id);
-  console.log(data);
 
   const [update] = useUpdateMutation();
   const navigate = useNavigate();

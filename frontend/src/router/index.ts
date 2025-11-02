@@ -5,6 +5,7 @@ import { ResetPassword } from "@/pages/auth/ResetPassword";
 import { SendOtp } from "@/pages/auth/SendOtp";
 import { SignUp } from "@/pages/auth/SignUp";
 import { VerifyOtp } from "@/pages/auth/VerifyOtp";
+import CreateBlog from "@/pages/blog/CreateBlog";
 import { Allcategories } from "@/pages/category/Allcategories";
 import CreateCategory from "@/pages/category/CreateCategory";
 import EditCategory from "@/pages/category/EditCategory";
@@ -67,6 +68,18 @@ const router = createBrowserRouter([
       },
       {
         path: "edit-categories/:id",
+        Component: EditCategory,
+      },
+      {
+        path: "create-blog",
+        Component: CreateBlog,
+      },
+      {
+        path: "all-blogs",
+        Component: Allcategories,
+      },
+      {
+        path: "edit-blog/:id",
         Component: EditCategory,
       },
     ],

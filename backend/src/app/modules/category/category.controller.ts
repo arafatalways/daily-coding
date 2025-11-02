@@ -10,7 +10,7 @@ const create = catchAsync(
 
     res.status(httpstatus.CREATED).json({
       status: "success",
-      message: "Category added in successfully",
+      message: "Category created successfully",
       data,
     });
   }
@@ -46,7 +46,7 @@ const allCategory = catchAsync(
 
     res.status(httpstatus.CREATED).json({
       status: "success",
-      message: "user logged in successfully",
+      message: "Category logged in successfully",
       data,
     });
   }

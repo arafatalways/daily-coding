@@ -3,6 +3,7 @@ import { userRouter } from "../modules/user/user.route.js";
 import { AuthRoute } from "../modules/auth/auth.route.js";
 import { paymentRouter } from "../modules/payment/paymen.route.js";
 import { CategoryRouter } from "../modules/category/category.route.js";
+import { BlogRouter } from "../modules/blog/blog.route.js";
 
 const router = Router();
 
@@ -27,6 +28,10 @@ const routeList: IRoute[] = [
   {
     path: "/category",
     route: CategoryRouter,
+  },
+  {
+    path: "/blog",
+    route: BlogRouter,
   },
 ];
 

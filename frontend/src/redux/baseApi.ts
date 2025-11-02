@@ -2,7 +2,7 @@
 import { axiosBaseQuery } from "@/redux/axiosBaseQuery";
 import { createApi } from "@reduxjs/toolkit/query/react";
 
-const tagTypes: string[] = ["USER", "CATEGORY"];
+const tagTypes: string[] = ["USER", "CATEGORY", "BLOG"];
 
 // Define a service using a base URL and expected endpoints
 export const baseApi = createApi({

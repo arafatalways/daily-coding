@@ -32,8 +32,6 @@ function CreateCategory() {
     resolver: zodResolver(formSchema),
   });
   const onSubmit = async (data: z.infer<typeof formSchema>) => {
-    console.log(data);
-
     try {
       const res = await CategoryCat(data).unwrap();
       if (res.status == "success") {

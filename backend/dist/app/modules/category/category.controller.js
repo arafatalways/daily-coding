@@ -6,7 +6,7 @@ const create = catchAsync(async (req, res, next) => {
     const data = await CategoryServices.create(req);
     res.status(httpstatus.CREATED).json({
         status: "success",
-        message: "Category added in successfully",
+        message: "Category created successfully",
         data,
     });
 });
@@ -30,7 +30,7 @@ const allCategory = catchAsync(async (req, res, next) => {
     const data = await CategoryModel.find({});
     res.status(httpstatus.CREATED).json({
         status: "success",
-        message: "user logged in successfully",
+        message: "Category logged in successfully",
         data,
     });
 });
