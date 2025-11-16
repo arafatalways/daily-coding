@@ -1,26 +1,26 @@
-import httpstatus from "http-status-codes";
-import { userModel } from "./user.model.js";
 import catchAsync from "../../utils/catchAsync.js";
-import { userServices } from "./user.services.js";
-const getUser = catchAsync(async (req, res, next) => {
-    const user = await userModel.find({});
-    res.status(httpstatus.OK).json({
-        status: "Success",
-        message: "all user retrieved successfully",
-        data: user,
+import { User } from "./user.model.js";
+const create = catchAsync(async (req, res, nex) => {
+    const response = await User.insertOne(req.body);
+    res.status(201).json({
+        succes: "Success",
+        message: "User logged in succesfully",
+        response,
     });
 });
-const createUser = catchAsync(async (req, res, next) => {
-    const user = await userServices.createUser(req, res);
-    res.status(httpstatus.CREATED).json({
+const update = catchAsync(async (req, res, nex) => {
+    const id = req.params.id;
+    const isCookeExist = req.cookies.token;
+    console.log(isCookeExist);
+    const response = await User.findByIdAndUpdate(id, req.body);
+    res.status(201).json({
         status: "success",
-        message: "user create successfully",
-        user: user.user,
-        payment: user.payment,
+        message: "user updated successfully",
+        response,
     });
 });
 export const userController = {
-    getUser,
-    createUser,
+    create,
+    update,
 };
 //# sourceMappingURL=user.controller.js.map

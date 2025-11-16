@@ -1,30 +1,15 @@
 import { Router } from "express";
-import { userRouter } from "../modules/user/user.route.js";
-import { AuthRoute } from "../modules/auth/auth.route.js";
-import { paymentRouter } from "../modules/payment/paymen.route.js";
-import { CategoryRouter } from "../modules/category/category.route.js";
-import { BlogRouter } from "../modules/blog/blog.route.js";
+import { userRoute } from "../modules/user/user.route.js";
+import { authRoute } from "../modules/auth/auth.route.js";
 const router = Router();
 const routeList = [
     {
         path: "/users",
-        route: userRouter,
+        route: userRoute,
     },
     {
         path: "/auth",
-        route: AuthRoute,
-    },
-    {
-        path: "/payment",
-        route: paymentRouter,
-    },
-    {
-        path: "/category",
-        route: CategoryRouter,
-    },
-    {
-        path: "/blog",
-        route: BlogRouter,
+        route: authRoute,
     },
 ];
 routeList.forEach((route) => {

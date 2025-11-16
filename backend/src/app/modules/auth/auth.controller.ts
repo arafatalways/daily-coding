@@ -1,81 +1,42 @@
-import type { NextFunction, Request, Response } from "express";
+import { email } from "zod";
 import catchAsync from "../../utils/catchAsync.js";
-import httpStatus from "http-status-codes";
-import { AuthServices } from "./auth.services.js";
+import { User } from "../user/user.model.js";
+import { NextFunction, Request, Response } from "express";
+import { createAccessToken } from "../../utils/accessToken.js";
 
 const login = catchAsync(
   async (req: Request, res: Response, next: NextFunction) => {
-    const data = await AuthServices.login(req.body, res);
+    const isEmailExist = await User.findOne({ email: req.body.email });
 
-    res.status(httpStatus.CREATED).json({
-      status: "success",
-      message: "user logged in successfully",
-      data,
+    if (!isEmailExist) {
+      res.status(401).json({
+        status: "error",
+        message: "email doesn't match",
+      });
+    }
+
+    if (isEmailExist?.password != req.body.password) {
+      res.status(401).json({
+        status: "error",
+        message: "password doesn't match",
+      });
+    }
+
+    const token = createAccessToken({
+      email: isEmailExist?.email,
+      role: isEmailExist?.role,
+    });
+
+    res.cookie("token", token, { maxAge: 900000, httpOnly: true });
+
+    res.status(201).json({
+      statu: "success",
+      message: "user login succesfully",
+      token,
     });
   }
 );
 
-const me = catchAsync(
-  async (req: Request, res: Response, next: NextFunction) => {
-    const data = await AuthServices.me(req, res);
-
-    res.status(httpStatus.CREATED).json({
-      status: "success",
-      message: "user is logged in",
-      data,
-    });
-  }
-);
-
-const logout = catchAsync(
-  async (req: Request, res: Response, next: NextFunction) => {
-    res.clearCookie("accessToken");
-
-    res.status(httpStatus.CREATED).json({
-      status: "success",
-      message: "user logged out successfully",
-    });
-  }
-);
-
-const sendOtp = catchAsync(
-  async (req: Request, res: Response, next: NextFunction) => {
-    const otpSend = await AuthServices.sendOtp(req, res);
-
-    res.status(httpStatus.CREATED).json({
-      status: "success",
-      message: "OTP sent successfully",
-    });
-  }
-);
-
-const verifyOtp = catchAsync(
-  async (req: Request, res: Response, next: NextFunction) => {
-    const otpSend = await AuthServices.verifyOtp(req, res);
-
-    res.status(httpStatus.CREATED).json({
-      status: "success",
-      message: "OTP verified successfully",
-    });
-  }
-);
-
-const updatePassword = catchAsync(
-  async (req: Request, res: Response, next: NextFunction) => {
-    const otpSend = await AuthServices.updatePassword(req, res);
-
-    res.status(httpStatus.CREATED).json({
-      status: "success",
-      message: "Password updated successfully",
-    });
-  }
-);
-
-export const AuthController = {
+export const authController = {
   login,
-  me,
-  logout,
-  sendOtp,
-  verifyOtp,
-  updatePassword,
 };
