@@ -11,7 +11,7 @@ const ProductCart = () => {
     <div className="relative">
       <Link
         href={"/"}
-        onMouseOver={() => setIsActive(true)}
+        onClick={() => setIsActive(true)}
         className="flex flex-col justify-center items-center"
       >
         <button className="relative cursor-pointer">

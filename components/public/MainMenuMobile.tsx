@@ -1,10 +1,12 @@
 "use client";
 import ProductCart from "@/components/ProductCart";
 import SearchForm from "@/components/SearchForm";
+import { useNavigationStore } from "@/store/navigation.store";
 import { Menu, Search, X } from "lucide-react";
 import { useState } from "react";
 
 const MainMenuMobile = () => {
+  const { isActive, updateActive } = useNavigationStore();
   const [active, setActive] = useState(false);
   return (
     <div className="flex justify-end gap-x-3">
@@ -12,7 +14,10 @@ const MainMenuMobile = () => {
         onClick={() => setActive(true)}
         className=" hover:text-primary cursor-pointer"
       />
-      <Menu className=" hover:text-primary cursor-pointer" />
+      <Menu
+        onClick={() => updateActive(!isActive)}
+        className=" hover:text-primary cursor-pointer"
+      />
       <ProductCart />
 
       {active && (
