@@ -1,3 +1,13 @@
+import Service from "@/components/pages/home/service";
+import Slider from "@/components/pages/home/slider";
+
 export default function Home() {
-  return <></>;
+  return (
+    <>
+      <div>
+        <Slider />
+        <Service />
+      </div>
+    </>
+  );
 }

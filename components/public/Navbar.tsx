@@ -52,13 +52,13 @@ const Navbar = () => {
                   className="cursor-pointer flex items-center h-12 hover:text-primary"
                   href={"/"}
                 >
-                  Pages <ChevronDown className="w-4" />
+                  Pages <ChevronDown className="w-4 mt-1" />
                 </Link>
 
-                <ul className="bg-gray-100 group-hover:opacity-100 opacity-0 invisible group-hover:visible p-3 shadow-md absolute mt-2 top-full left-0 w-48 border-t-2 border-t-primary">
+                <ul className="bg-gray-100 z-1 group-hover:opacity-100 opacity-0 p-3 shadow-md absolute mt-2 top-full left-0 w-48 border-t-2 border-t-primary">
                   <li>
                     <Link
-                      className="cursor-pointer mb-1 gap-1 hover:text-primary flex items-center"
+                      className="cursor-pointer mb-1 gap-1 hover:text-primary flex items-center "
                       href={"/"}
                     >
                       <ChevronRight size={16} />
