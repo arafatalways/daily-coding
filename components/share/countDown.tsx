@@ -42,30 +42,42 @@ const CountDown = ({ targetDate, variation }: CountDownProps) => {
   }, [targetDate]);
 
   return (
-    <div className="bg-primary rounded-2xl px-3 py-1 text-sm text-white">
-      {variation === "rounded" ? (
-        <div>
-          <span>
-            {count.days} <span className="text-xs mr-2">Days</span>
-          </span>
-          <span>
-            {count.hours} <span className="text-xs mr-2">Hrs</span>
-          </span>
-          <span>
-            {count.minutes} <span className="text-xs mr-2">Min</span>
-          </span>
-          <span>
-            {count.seconds}
-            <span className="text-xs ml-1">Sec</span>
-          </span>
-        </div>
-      ) : (
-        <div>
-          {count.days}Days {count.hours}Hrs {count.minutes}Min {count.seconds}
-          Sec
-        </div>
-      )}
-    </div>
+    <>
+      {" "}
+      <div>
+        {variation === "rounded" ? (
+          <div className="bg-primary rounded-2xl px-3 py-1 text-sm text-white">
+            <span>
+              {count.days} <span className="text-xs mr-2">Days</span>
+            </span>
+            <span>
+              {count.hours} <span className="text-xs mr-2">Hrs</span>
+            </span>
+            <span>
+              {count.minutes} <span className="text-xs mr-2">Min</span>
+            </span>
+            <span>
+              {count.seconds}
+              <span className="text-xs ml-1">Sec</span>
+            </span>
+          </div>
+        ) : (
+          <div className="flex gap-x-3">
+            {Object.keys(count).map((item, index) => (
+              <div
+                key={index}
+                className="flex justify-center rounded-[3px] overflow-hidden items-center flex-col bg-primary w-10"
+              >
+                <p className="py-2">{count[item as keyof typeof count]}</p>
+                <span className="bg-gray-100 w-10 text-center block text-black">
+                  hrs
+                </span>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </>
   );
 };
 
