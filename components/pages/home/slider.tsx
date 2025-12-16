@@ -11,7 +11,7 @@ import Image from "next/image";
 const Slider = () => {
   return (
     <>
-      <div className="bg-[#f3f5f6]">
+      <section className="bg-[#f3f5f6]">
         <div className="my-container mx-auto py-5">
           {" "}
           <Carousel className="w-full">
@@ -34,7 +34,7 @@ const Slider = () => {
             <CarouselNext className="absolute right-4 top-1/2" />
           </Carousel>
         </div>
-      </div>
+      </section>
     </>
   );
 };

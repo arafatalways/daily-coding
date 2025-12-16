@@ -35,7 +35,7 @@ const serviceData = [
 const Service = () => {
   return (
     <>
-      <div className="bg-[#f3f5f6]">
+      <section className="bg-[#f3f5f6]">
         <div className="my-container mx-auto p-4">
           <div className="grid gap-x-4 lg:grid-cols-4 md:grid-cols-2">
             {serviceData.map((service) => (
@@ -59,7 +59,7 @@ const Service = () => {
             ))}
           </div>
         </div>
-      </div>
+      </section>
     </>
   );
 };

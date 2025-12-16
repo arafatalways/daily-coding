@@ -19,21 +19,21 @@ const ProductCard = () => {
         <div className="absolute inset-0 flex items-center justify-center gap-3 bg-black/10 opacity-0 transition group-hover:opacity-100">
           <Link
             href="/"
-            className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-gray-700 transition hover:bg-primary hover:text-white"
+            className="flex h-9 w-9 items-center justify-center rounded-full text-gray-200 transition bg-primary hover:text-white"
           >
             <Heart size={18} />
           </Link>
 
           <Link
             href="/"
-            className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-gray-700 transition hover:bg-primary hover:text-white"
+            className="flex h-9 w-9 items-center justify-center rounded-full text-gray-200 transition bg-primary hover:text-white"
           >
             <GitCompareArrows size={18} />
           </Link>
 
           <Link
             href="/"
-            className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-gray-700 transition hover:bg-primary hover:text-white"
+            className="flex h-9 w-9 items-center justify-center rounded-full text-gray-200 transition bg-primary hover:text-white"
           >
             <ShoppingCart size={18} />
           </Link>

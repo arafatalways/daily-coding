@@ -66,9 +66,9 @@ const CountDown = ({ targetDate, variation }: CountDownProps) => {
             {Object.keys(count).map((item, index) => (
               <div
                 key={index}
-                className="flex justify-center rounded-[3px] overflow-hidden items-center flex-col bg-primary w-10"
+                className=" rounded-[3px] flex flex-col items-center  bg-primary w-10"
               >
-                <p className="py-2">{count[item as keyof typeof count]}</p>
+                <p className="">{count[item as keyof typeof count]}</p>
                 <span className="bg-gray-100 w-10 text-center block text-black">
                   hrs
                 </span>
