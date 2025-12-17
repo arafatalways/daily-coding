@@ -120,7 +120,7 @@
     @apply bg-background text-foreground;
   }
   .my-container {
-    @apply max-w-6xl px-4;
+    @apply max-w-7xl px-14;
   }
   .button-animate {
     @apply relative z-1 text-white before:w-full before:h-full before:absolute before:top-0 before:left-0 before:bg-black before:rounded-sm before:-z-1 before:scale-x-0 hover:before:scale-x-100 before:duration-300 origin-left;

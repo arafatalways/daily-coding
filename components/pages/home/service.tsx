@@ -36,8 +36,8 @@ const Service = () => {
   return (
     <>
       <section className="bg-[#f3f5f6]">
-        <div className="my-container mx-auto p-4">
-          <div className="grid gap-x-4 lg:grid-cols-4 md:grid-cols-2">
+        <div className="my-container mx-auto">
+          <div className="grid gap-x-4 lg:grid-cols-4 md:grid-cols-2 p-2">
             {serviceData.map((service) => (
               <div
                 key={service.id}

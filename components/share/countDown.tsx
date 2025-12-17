@@ -69,8 +69,8 @@ const CountDown = ({ targetDate, variation }: CountDownProps) => {
                 className=" rounded-[3px] flex flex-col items-center  bg-primary w-10"
               >
                 <p className="">{count[item as keyof typeof count]}</p>
-                <span className="bg-gray-100 w-10 text-center block text-black">
-                  hrs
+                <span className="bg-gray-100 w-10 text-center block text-black capitalize">
+                  {item}
                 </span>
               </div>
             ))}

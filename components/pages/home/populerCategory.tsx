@@ -1,7 +1,6 @@
 "use client";
 
 import PopulerCategorySlider from "@/components/pages/home/populerCategorySlider";
-import Link from "next/link";
 import { useEffect, useState } from "react";
 
 type ICategory = {
@@ -78,49 +77,51 @@ const PopulerCategory = () => {
 
   return (
     <>
-      <div className="my-container mx-auto">
-        {" "}
-        <div className="flex flex-wrap items-end gap-3 border-b-3 border-gray-200 pb-3">
-          {/* Title */}
-          <h3 className="text-lg font-semibold text-gray-800">
-            <span className="relative inline-block">
-              Populer Categories
-              <span className="absolute left-0 -bottom-2 -mb-[7px] h-[3px] w-full rounded bg-primary"></span>
-            </span>
-          </h3>
+      <section className="bg-[#f3f5f6]">
+        <div className="my-container mx-auto">
+          {" "}
+          <div className="flex flex-wrap items-end gap-3 border-b-3 border-gray-200 pb-3">
+            {/* Title */}
+            <h3 className="text-lg font-semibold text-gray-800">
+              <span className="relative inline-block">
+                Populer Categories
+                <span className="absolute left-0 -bottom-2 -mb-[7px] h-[3px] w-full rounded bg-primary"></span>
+              </span>
+            </h3>
 
-          <div className="ml-auto">
-            <div className="flex gap-x-5">
-              {categories.map((Category) => {
-                if (Category.isActive) {
-                  return (
-                    <span
-                      onClick={() => handleClick(Category.id)}
-                      key={Category.id}
-                      className="relative group hover:text-primary text-primary cursor-pointer"
-                    >
-                      {Category.title}
-                      <span className="absolute left-0 -bottom-0.5 -mb-[13px] h-[3px] w-full rounded bg-primary group-hover:bg-primary"></span>
-                    </span>
-                  );
-                } else {
-                  return (
-                    <span
-                      onClick={() => handleClick(Category.id)}
-                      key={Category.id}
-                      className="relative group hover:text-primary cursor-pointer"
-                    >
-                      {Category.title}
-                      <span className="absolute left-0 -bottom-0.5 -mb-[13px] h-[3px] w-full rounded group-hover:bg-primary"></span>
-                    </span>
-                  );
-                }
-              })}
+            <div className="ml-auto">
+              <div className="flex gap-x-5">
+                {categories.map((Category) => {
+                  if (Category.isActive) {
+                    return (
+                      <span
+                        onClick={() => handleClick(Category.id)}
+                        key={Category.id}
+                        className="relative group hover:text-primary text-primary cursor-pointer"
+                      >
+                        {Category.title}
+                        <span className="absolute left-0 -bottom-0.5 -mb-[13px] h-[3px] w-full rounded bg-primary group-hover:bg-primary"></span>
+                      </span>
+                    );
+                  } else {
+                    return (
+                      <span
+                        onClick={() => handleClick(Category.id)}
+                        key={Category.id}
+                        className="relative group hover:text-primary cursor-pointer"
+                      >
+                        {Category.title}
+                        <span className="absolute left-0 -bottom-0.5 -mb-[13px] h-[3px] w-full rounded group-hover:bg-primary"></span>
+                      </span>
+                    );
+                  }
+                })}
+              </div>
             </div>
           </div>
         </div>
-      </div>
-      <PopulerCategorySlider categoryId={activeCategoryId()} />
+        <PopulerCategorySlider categoryId={activeCategoryId()} />
+      </section>
     </>
   );
 };

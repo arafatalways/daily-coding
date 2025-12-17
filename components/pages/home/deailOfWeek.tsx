@@ -20,7 +20,7 @@ const DealOfWeek = () => {
           <div className="ml-auto">
             <CountDown
               variation="rounded"
-              targetDate={new Date(2025, 11, 15, 8, 0, 0)}
+              targetDate={new Date(2025, 11, 30, 9, 0, 0)}
             />
           </div>
 
