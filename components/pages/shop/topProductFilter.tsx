@@ -19,10 +19,33 @@ import {
 } from "@/components/ui/button-group";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 
 export default function TopProductFilter() {
-  const [view, setView] = useState("grid");
+  const router = useRouter();
+  const searchParams = useSearchParams();
 
+  const handleFilter = (text: string) => {
+    const params = new URLSearchParams(searchParams.toString());
+    if (text == "All Products") {
+      params.delete("filter");
+    } else {
+      params.set("filter", text);
+    }
+    router.push(`?${params.toString()}`);
+  };
+
+  const handlePriceSort = (text: string) => {
+    const params = new URLSearchParams(searchParams.toString());
+    if (text == "Default") {
+      params.delete("price_sort");
+    } else {
+      params.set("price_sort", text);
+    }
+    router.push(`?${params.toString()}`);
+  };
+
+  const [view, setView] = useState("grid");
   const viewHandler = (data: string) => {
     setView(data);
   };
@@ -37,28 +60,30 @@ export default function TopProductFilter() {
                 Quick filter
               </DropdownMenuTrigger>
               <DropdownMenuContent>
-                <DropdownMenuItem>
+                <DropdownMenuItem onClick={() => handleFilter("All Products")}>
                   {" "}
                   <ChevronRightIcon />
-                  All products
+                  All Products
                 </DropdownMenuItem>
 
-                <DropdownMenuItem>
+                <DropdownMenuItem
+                  onClick={() => handleFilter("Featured products")}
+                >
                   {" "}
                   <ChevronRightIcon />
                   Featured products
                 </DropdownMenuItem>
-                <DropdownMenuItem>
+                <DropdownMenuItem onClick={() => handleFilter("Best sellers")}>
                   {" "}
                   <ChevronRightIcon />
                   Best sellers
                 </DropdownMenuItem>
-                <DropdownMenuItem>
+                <DropdownMenuItem onClick={() => handleFilter("Top rated")}>
                   {" "}
                   <ChevronRightIcon />
                   Top rated
                 </DropdownMenuItem>
-                <DropdownMenuItem>
+                <DropdownMenuItem onClick={() => handleFilter("New Arrival")}>
                   {" "}
                   <ChevronRightIcon />
                   New Arrival
@@ -70,14 +95,26 @@ export default function TopProductFilter() {
               <span className="text-sm">Sort by:</span>
               <DropdownMenu>
                 <DropdownMenuTrigger className="border rounded-sm text-sm flex gap-4 items-center py-2 px-3.5">
-                  Low - High Price <ChevronDown size={16} />
+                  All products <ChevronDown size={16} />
                 </DropdownMenuTrigger>
                 <DropdownMenuContent>
-                  <DropdownMenuItem> All products</DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => handlePriceSort("Default")}>
+                    Default{" "}
+                  </DropdownMenuItem>
 
-                  <DropdownMenuItem> Low - High Price</DropdownMenuItem>
+                  <DropdownMenuItem
+                    onClick={() => handlePriceSort("Low - High Price")}
+                  >
+                    {" "}
+                    Low - High Price
+                  </DropdownMenuItem>
 
-                  <DropdownMenuItem> High - Low Price</DropdownMenuItem>
+                  <DropdownMenuItem
+                    onClick={() => handlePriceSort("High - Low Price")}
+                  >
+                    {" "}
+                    High - Low Price
+                  </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
             </div>
