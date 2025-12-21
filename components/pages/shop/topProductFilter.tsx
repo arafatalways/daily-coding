@@ -12,11 +12,7 @@ import {
   LayoutGrid,
   List,
 } from "lucide-react";
-import {
-  ButtonGroup,
-  ButtonGroupSeparator,
-  ButtonGroupText,
-} from "@/components/ui/button-group";
+import { ButtonGroup } from "@/components/ui/button-group";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
