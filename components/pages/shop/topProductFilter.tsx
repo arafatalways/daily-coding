@@ -14,8 +14,8 @@ import {
 } from "lucide-react";
 import { ButtonGroup } from "@/components/ui/button-group";
 import { Button } from "@/components/ui/button";
-import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { useProductPreviewStore } from "@/store/productPreview";
 
 export default function TopProductFilter() {
   const router = useRouter();
@@ -41,9 +41,9 @@ export default function TopProductFilter() {
     router.push(`?${params.toString()}`);
   };
 
-  const [view, setView] = useState("grid");
-  const viewHandler = (data: string) => {
-    setView(data);
+  const { preview, setPreview } = useProductPreviewStore();
+  const viewHandler = (data: "grid" | "list") => {
+    setPreview(data);
   };
   return (
     <div className="bg-[#f3f5f6]">
@@ -118,13 +118,13 @@ export default function TopProductFilter() {
               <ButtonGroup>
                 <Button
                   onClick={() => viewHandler("grid")}
-                  variant={view == "grid" ? "default" : "outline"}
+                  variant={preview == "grid" ? "default" : "outline"}
                 >
                   <LayoutGrid />
                 </Button>
                 <Button
                   onClick={() => viewHandler("list")}
-                  variant={view == "list" ? "default" : "outline"}
+                  variant={preview == "list" ? "default" : "outline"}
                 >
                   <List />
                 </Button>

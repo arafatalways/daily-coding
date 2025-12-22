@@ -1,18 +1,12 @@
 import CommonFilter from "@/components/pages/shop/commonFilter";
 import FilterByCategory from "@/components/pages/shop/filterByCategory";
 import FilterByPrice from "@/components/pages/shop/filterByPrice";
+import ProductList from "@/components/pages/shop/productList";
 import TopProductFilter from "@/components/pages/shop/topProductFilter";
 import PageBreadcrumb from "@/components/share/pageBreadcrumb";
 import { IBreadcrumb } from "@/type/type";
-import { ChevronRight } from "lucide-react";
 
-export default async function ShopPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ filter: string }>;
-}) {
-  const { filter } = await searchParams;
-
+export default async function ShopPage() {
   const pages: IBreadcrumb[] = [
     {
       label: "shop",
@@ -24,7 +18,7 @@ export default async function ShopPage({
     <>
       <PageBreadcrumb pages={pages} />
       <TopProductFilter />
-      <div className="grid grid-cols-4 my-container mx-auto bg-[#f3f5f6]">
+      <div className="grid grid-cols-4 gap-4 my-container mx-auto bg-[#f3f5f6]">
         <div className="col-span-1">
           <div className="bg-white p-3 rounded-sm">
             <h3 className="text-md font-semibold text-gray-800 mb-5">
@@ -103,7 +97,9 @@ export default async function ShopPage({
             </div>
           </div>
         </div>
-        <div className="col-span-3"></div>
+        <div className="col-span-3">
+          <ProductList />
+        </div>
       </div>
     </>
   );
