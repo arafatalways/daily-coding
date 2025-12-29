@@ -16,9 +16,9 @@ const CategoryList = () => {
       </h4>
       {active && (
         <div className="absolute top-full w-full z-1 left-0 py-3 bg-gray-100">
-          {[1, 2, 3, 4, 5, 6].map((item) => (
+          {[1, 2, 3, 4, 5, 6].map((_item, index) => (
             <div
-              key={item}
+              key={index}
               className="flex items-center group gap-x-3 px-3 cursor-pointer border-b mb-2"
             >
               <Image
