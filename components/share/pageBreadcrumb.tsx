@@ -10,6 +10,7 @@ import Link from "next/link";
 
 import { IBreadcrumb } from "@/type/type";
 import { House } from "lucide-react";
+import React from "react";
 
 export default function PageBreadcrumb({ pages }: { pages: IBreadcrumb[] }) {
   return (
@@ -36,9 +37,8 @@ export default function PageBreadcrumb({ pages }: { pages: IBreadcrumb[] }) {
                   );
                 }
                 return (
-                  <>
-                    <BreadcrumbItem key={index}>
-                      {" "}
+                  <React.Fragment key={index}>
+                    <BreadcrumbItem>
                       <BreadcrumbLink asChild>
                         <Link href={page.href ? page.href : "/"}>
                           {page.label}
@@ -46,7 +46,7 @@ export default function PageBreadcrumb({ pages }: { pages: IBreadcrumb[] }) {
                       </BreadcrumbLink>
                     </BreadcrumbItem>
                     <BreadcrumbSeparator />
-                  </>
+                  </React.Fragment>
                 );
               })}
             </BreadcrumbList>
