@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/input-group";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
+import Link from "next/link";
 
 const PublicFooter = () => {
   return (
@@ -38,10 +39,30 @@ const PublicFooter = () => {
             </p>
             <p>Saturday-Sunday :: 9:27 PM - 9:27 PM</p>
             <div className="flex gap-x-5 mt-5">
-              <Facebook className="bg-primary button-animate cursor-pointer px-1 w-12 h-8 text-white rounded-[5px] py-1" />
-              <Twitter className="bg-primary button-animate cursor-pointer px-1 w-12 h-8 text-white rounded-[5px] py-1" />
-              <Youtube className="bg-primary button-animate cursor-pointer px-1 w-12 h-8 text-white rounded-[5px] py-1" />
-              <Linkedin className="bg-primary button-animate cursor-pointer px-1 w-12 h-8 text-white rounded-[5px] py-1" />
+              <Link
+                className="w-9 h-9 bg-primary rounded flex justify-center items-center btn-animate"
+                href={"/"}
+              >
+                <Facebook className="text-white w-5" />
+              </Link>
+              <Link
+                className="w-9 h-9 bg-primary rounded flex justify-center items-center btn-animate"
+                href={"/"}
+              >
+                <Twitter className="text-white w-5" />
+              </Link>
+              <Link
+                className="w-9 h-9 bg-primary rounded flex justify-center items-center btn-animate"
+                href={"/"}
+              >
+                <Youtube className="text-white w-5" />
+              </Link>
+              <Link
+                className="w-9 h-9 bg-primary rounded flex justify-center items-center btn-animate"
+                href={"/"}
+              >
+                <Linkedin className="text-white w-5" />
+              </Link>
             </div>
           </div>
 
