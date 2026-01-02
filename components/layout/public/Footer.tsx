@@ -40,25 +40,25 @@ const PublicFooter = () => {
             <p>Saturday-Sunday :: 9:27 PM - 9:27 PM</p>
             <div className="flex gap-x-5 mt-5">
               <Link
-                className="w-9 h-9 bg-primary rounded flex justify-center items-center btn-animate"
+                className="w-9 h-9 bg-primary rounded flex justify-center items-center button-animate"
                 href={"/"}
               >
                 <Facebook className="text-white w-5" />
               </Link>
               <Link
-                className="w-9 h-9 bg-primary rounded flex justify-center items-center btn-animate"
+                className="w-9 h-9 bg-primary rounded flex justify-center items-center button-animate"
                 href={"/"}
               >
                 <Twitter className="text-white w-5" />
               </Link>
               <Link
-                className="w-9 h-9 bg-primary rounded flex justify-center items-center btn-animate"
+                className="w-9 h-9 bg-primary rounded flex justify-center items-center button-animate"
                 href={"/"}
               >
                 <Youtube className="text-white w-5" />
               </Link>
               <Link
-                className="w-9 h-9 bg-primary rounded flex justify-center items-center btn-animate"
+                className="w-9 h-9 bg-primary rounded flex justify-center items-center button-animate"
                 href={"/"}
               >
                 <Linkedin className="text-white w-5" />
