@@ -78,7 +78,7 @@ export default function layout({ children }: { children: ReactNode }) {
               />
             ))}
           </div> */}
-          <div className="p-1">{children}</div>
+          <div className="py-6 px-12">{children}</div>
         </SidebarInset>
       </SidebarProvider>
     </div>
