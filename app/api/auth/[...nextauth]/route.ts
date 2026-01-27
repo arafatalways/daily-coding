@@ -1,11 +1,12 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+
+import { dbConnect } from "@/db/mongodb";
+import userModel from "@/models/user.model";
 import bcrypt from "bcrypt";
 import NextAuth, { type NextAuthOptions } from "next-auth";
 import Credentials from "next-auth/providers/credentials";
+// import Credentials from "next-auth/providers/credentials";
 import GoogleProvider from "next-auth/providers/google";
-
-import { dbConnect } from "@/db/mongodb";
-import User from "@/models/user.model";
 
 export const authOptions: NextAuthOptions = {
   secret: process.env.NEXTAUTH_SECRET,
@@ -36,7 +37,8 @@ export const authOptions: NextAuthOptions = {
         await dbConnect();
 
         // If your schema uses password select:false, use:
-        const user = await User.findOne({ email })
+        const user = await userModel
+          .findOne({ email })
           .select("+password role email name")
           .lean();
         // const user = await User.findOne({ email }).lean();
@@ -70,11 +72,11 @@ export const authOptions: NextAuthOptions = {
 
         await dbConnect();
 
-        const existing = await User.findOne({ email });
+        const existing = await userModel.findOne({ email });
 
         if (!existing) {
           // Create a USER entry for Google sign-ins (no password)
-          await User.create({
+          await userModel.create({
             email,
             name: user.name ?? "",
             role: "USER",
@@ -98,9 +100,11 @@ export const authOptions: NextAuthOptions = {
       // Load role from your Mongoose collection based on token.email.
       if (!token.role && token.email) {
         await dbConnect();
-        const dbUser = await User.findOne({
-          email: (token.email as string).toLowerCase(),
-        }).lean();
+        const dbUser = await userModel
+          .findOne({
+            email: (token.email as string).toLowerCase(),
+          })
+          .lean();
         token.role = dbUser?.role ?? "USER";
         token.uid = dbUser?._id?.toString() ?? token.uid;
       }

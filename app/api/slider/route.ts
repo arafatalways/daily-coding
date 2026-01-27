@@ -3,7 +3,29 @@
 import { dbConnect } from "@/db/mongodb";
 import { uploadToCloudinary } from "@/lib/cloudinary";
 import { Slider } from "@/models/slider.model";
+import { error } from "console";
 import { NextResponse } from "next/server";
+
+export async function GET() {
+  try {
+    await dbConnect;
+    const data = await Slider.find();
+    return NextResponse.json(
+      {
+        ok: true,
+        data,
+      },
+      { status: 200 },
+    );
+  } catch (error) {
+    return NextResponse.json(
+      {
+        error: "Server error",
+      },
+      { status: 401 },
+    );
+  }
+}
 
 export async function POST(req: Request) {
   try {
@@ -16,7 +38,7 @@ export async function POST(req: Request) {
         {
           error: "Validation error",
         },
-        { status: 401 }
+        { status: 401 },
       );
     }
 
@@ -34,14 +56,116 @@ export async function POST(req: Request) {
         ok: true,
         message: "Slider added successfully",
       },
-      { status: 201 }
+      { status: 201 },
     );
   } catch (error) {
     return NextResponse.json(
       {
         error: "Server error",
       },
-      { status: 401 }
+      { status: 401 },
+    );
+  }
+}
+
+export async function PUT(req: Request) {
+  try {
+    await dbConnect();
+    const { id } = await req.json();
+    if (!id) {
+      return NextResponse.json(
+        {
+          error: "No id found",
+        },
+        {
+          status: 401,
+        },
+      );
+    }
+
+    const data = await Slider.findOne({ _id: Object(id) });
+
+    return NextResponse.json({
+      ok: true,
+      data,
+    });
+  } catch (error) {
+    return NextResponse.json(
+      {
+        error: "Server Error",
+      },
+      { status: 401 },
+    );
+  }
+}
+
+export async function PATCH(req: Request) {
+  try {
+    const formData = await req.formData();
+    const file = formData.get("image") as File;
+    const title = formData.get("title");
+    const id = formData.get("id");
+
+    await dbConnect();
+
+    if (!title || !id) {
+      return NextResponse.json(
+        {
+          error: "Validation error",
+        },
+        { status: 401 },
+      );
+    }
+
+    if (file) {
+      const result = await uploadToCloudinary(file);
+
+      await Slider.findByIdAndUpdate(id, {
+        title,
+        image: result.url,
+      });
+    } else {
+      await Slider.findByIdAndUpdate(id, {
+        title,
+      });
+    }
+
+    return NextResponse.json(
+      {
+        ok: true,
+        message: "Slider updated successfully",
+      },
+      { status: 201 },
+    );
+  } catch (error) {
+    return NextResponse.json(
+      {
+        error: "Server error",
+      },
+      { status: 401 },
+    );
+  }
+}
+
+export async function DELETE(req: Request) {
+  try {
+    const id = await req.json();
+    await dbConnect();
+
+    await Slider.findByIdAndDelete(id);
+    return NextResponse.json(
+      {
+        ok: true,
+        message: "Slider deleted successfully",
+      },
+      { status: 201 },
+    );
+  } catch (error) {
+    return NextResponse.json(
+      {
+        error: "Server error",
+      },
+      { status: 401 },
     );
   }
 }

@@ -18,6 +18,7 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import apiUrl from "@/lib/apiUrl";
+import { useRouter } from "next/navigation";
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
 const ACCEPTED_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif"];
@@ -29,7 +30,7 @@ const formSchema = z.object({
     .refine((file) => file.size <= MAX_FILE_SIZE, "Max file size is 5MB")
     .refine(
       (file) => ACCEPTED_TYPES.includes(file.type),
-      "Unsupported file type"
+      "Unsupported file type",
     ),
 });
 
@@ -38,6 +39,7 @@ type FormValues = z.infer<typeof formSchema>;
 export default function AddSlider() {
   const [submitting, setSubmitting] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
+  const router = useRouter();
 
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
@@ -83,15 +85,14 @@ export default function AddSlider() {
           data?.error ||
           `Request failed with status ${res.status}`;
         setServerError(msg);
-        return;
       }
 
-      form.reset();
+      router.push("/dashboard/slider");
 
-      console.log("Created slider:", data);
+      form.reset();
     } catch (err) {
       setServerError(
-        err instanceof Error ? err.message : "Something went wrong"
+        err instanceof Error ? err.message : "Something went wrong",
       );
     } finally {
       setSubmitting(false);

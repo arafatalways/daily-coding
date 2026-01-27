@@ -146,28 +146,6 @@ const columns: ColumnDef<Payment>[] = [
           </Button>
         </div>
       );
-
-      // return (
-      //   <DropdownMenu>
-      //     <DropdownMenuTrigger asChild>
-      //       <Button variant="ghost" className="h-8 w-8 p-0">
-      //         <span className="sr-only">Open menu</span>
-      //         <MoreHorizontal />
-      //       </Button>
-      //     </DropdownMenuTrigger>
-      //     <DropdownMenuContent align="end">
-      //       <DropdownMenuLabel>Actions</DropdownMenuLabel>
-      //       <DropdownMenuItem
-      //         onClick={() => navigator.clipboard.writeText(payment.id)}
-      //       >
-      //         Copy payment ID
-      //       </DropdownMenuItem>
-      //       <DropdownMenuSeparator />
-      //       <DropdownMenuItem>View customer</DropdownMenuItem>
-      //       <DropdownMenuItem>View payment details</DropdownMenuItem>
-      //     </DropdownMenuContent>
-      //   </DropdownMenu>
-      // );
     },
   },
 ];
@@ -175,7 +153,7 @@ const columns: ColumnDef<Payment>[] = [
 export function UserTable({ data }: { data: any }) {
   const [sorting, setSorting] = React.useState<SortingState>([]);
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(
-    []
+    [],
   );
   const [columnVisibility, setColumnVisibility] =
     React.useState<VisibilityState>({});
@@ -257,7 +235,7 @@ export function UserTable({ data }: { data: any }) {
                         ? null
                         : flexRender(
                             header.column.columnDef.header,
-                            header.getContext()
+                            header.getContext(),
                           )}
                     </TableHead>
                   );
@@ -276,7 +254,7 @@ export function UserTable({ data }: { data: any }) {
                     <TableCell key={cell.id}>
                       {flexRender(
                         cell.column.columnDef.cell,
-                        cell.getContext()
+                        cell.getContext(),
                       )}
                     </TableCell>
                   ))}
